@@ -1,0 +1,18 @@
+# 7-Zip for Linux (7zz) from the official release, so .7z and .rar mods open inside the sandbox.
+# 7-Zip: Copyright (C) Igor Pavlov, GNU LGPL + unRAR restriction (see License.txt in the archive).
+name: 7zip
+buildsystem: simple
+build-commands:
+  - install -Dm755 7zz /app/bin/7zz
+  - install -Dm644 License.txt /app/share/licenses/7zip/License.txt
+sources:
+  - type: archive
+    only-arches: [x86_64]
+    url: https://github.com/ip7z/7zip/releases/download/24.09/7z2409-linux-x64.tar.xz
+    sha256: 914c7e20ad5ef8e4d3cf08620ff8894b28fe11b7eb99809d6930870fbe48a281
+    strip-components: 0
+  - type: archive
+    only-arches: [aarch64]
+    url: https://github.com/ip7z/7zip/releases/download/24.09/7z2409-linux-arm64.tar.xz
+    sha256: fbe331697c9417bbc06fc92d3f4576dca6a5a1442fad7ae810304446a9153e2c
+    strip-components: 0

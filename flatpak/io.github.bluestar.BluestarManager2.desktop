@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Bluestar Manager 2
+Comment=Mod manager for Sonic Racing: CrossWorlds, with GameBanana
+Exec=bluestar-launch
+Icon=io.github.bluestar.BluestarManager2
+Categories=Game;Utility;
+Keywords=mods;gamebanana;
+Terminal=false

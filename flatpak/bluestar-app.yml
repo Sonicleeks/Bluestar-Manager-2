@@ -1,0 +1,29 @@
+# Flatpak module: the app itself (Bluestar Manager 2).
+# PySide6 / Pillow / py7zr come from PyPI, so this module needs network access while building
+# (build-args: --share=network). That's fine for building it yourself with flatpak-builder or
+# build_flatpak.sh; Flathub would need the pip sources pinned with flatpak-pip-generator instead.
+name: bluestar
+buildsystem: simple
+build-options:
+  build-args:
+    - --share=network
+build-commands:
+  - pip3 install --no-cache-dir --prefix=/app -r requirements.txt
+  - mkdir -p /app/share/bluestar
+  - cp -r bluestar rrd_widgets qt_material_icons crossworlds.py crossworlds_cli.py
+    requirements.txt LICENSE NOTICE.md README.md /app/share/bluestar/
+  - install -Dm755 flatpak/launcher.sh /app/bin/bluestar-launch
+  # $FLATPAK_ID is io.github.bluestar.BluestarManager2
+  - install -Dm644 flatpak/$FLATPAK_ID.desktop /app/share/applications/$FLATPAK_ID.desktop
+  - install -Dm644 flatpak/$FLATPAK_ID.metainfo.xml /app/share/metainfo/$FLATPAK_ID.metainfo.xml
+  - install -Dm644 flatpak/icons/$FLATPAK_ID.png /app/share/icons/hicolor/512x512/apps/$FLATPAK_ID.png
+sources:
+  - type: dir
+    path: ..
+    skip:
+      - .venv
+      - build
+      - dist
+      - .flatpak-builder
+      - flatpak/build-dir
+      - flatpak/repo

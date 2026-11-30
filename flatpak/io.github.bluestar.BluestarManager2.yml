@@ -1,0 +1,23 @@
+# Flatpak build of Bluestar Manager 2. Build and install it with:  flatpak/build_flatpak.sh
+# (or by hand:  flatpak-builder --user --install --force-clean build-dir flatpak/io.github.bluestar.BluestarManager2.yml)
+app-id: io.github.bluestar.BluestarManager2
+runtime: org.kde.Platform
+runtime-version: '6.8'
+sdk: org.kde.Sdk
+command: bluestar-launch
+finish-args:
+  - --share=ipc
+  - --share=network                 # GameBanana
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=home               # your game folders, mod folders and downloads
+  - --filesystem=/run/media         # games on other drives
+  - --filesystem=/mnt
+  - --filesystem=~/.var/app/com.valvesoftware.Steam:rw   # the Flatpak version of Steam
+  - --talk-name=org.freedesktop.Flatpak                  # "is the game running?" (asks the real system)
+  - --env=BLUESTAR_GAME=crossworlds
+  - --env=QT_QPA_PLATFORM=wayland;xcb
+modules:
+  - sevenzip.yml
+  - bluestar-app.yml
