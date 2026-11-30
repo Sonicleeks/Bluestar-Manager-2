@@ -144,3 +144,4 @@ tests/                         # Run via `python tools/run_tests.py` or `python 
 * Close **Sonic Racing: CrossWorlds** before applying instances or modifying files in `~mods`.
 * Some mods (such as ASI plugins, executables, or UE4SS scripts) require manual placement outside `~mods`; the app will notify you if a download contains no `.pak` sets.
 * **License:** Licensed under **GPL-3.0** (see [LICENSE](LICENSE)). See [NOTICE.md](NOTICE.md) for third-party attributions and licenses. Not affiliated with SEGA, Sonic Team, or GameBanana.
+"# Bluestar-Manager-2" 
