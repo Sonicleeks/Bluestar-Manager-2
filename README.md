@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="BSM2.jpg" alt="Bluestar Manager 2 Logo" width="200" />
+  <img src="BSM2.png" alt="Bluestar Manager 2 Logo" width="200" />
 </p>
 
 # Bluestar Manager 2
